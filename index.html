@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>陽嵐海工程有限公司｜全室翻修整合・水電・系統櫃・防水</title>
+  <style>
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:"Noto Sans TC",sans-serif; color:#222; line-height:1.7; }
+    .topbar { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.95);
+              backdrop-filter:blur(6px); box-shadow:0 2px 10px rgba(0,0,0,.08);
+              display:flex; justify-content:space-between; align-items:center;
+              padding:8px 24px; flex-wrap:wrap; gap:8px; }
+    .brand { display:flex; align-items:center; line-height:0; }
+    .brand a { display:block; }
+    .brand img { height:80px; width:auto; display:block; }
+    .topbar nav a { margin-left:20px; color:#12365c; text-decoration:none; font-size:.95rem;
+                    position:relative; padding-bottom:4px; }
+    .topbar nav a::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
+                           background:#06c755; transition:width .3s ease; }
+    .topbar nav a:hover::after { width:100%; }
+    .hero { background:linear-gradient(135deg,#12365c,#1d5a8f); color:#fff; text-align:center; padding:90px 20px; }
+    .hero h1 { font-size:2rem; margin:0 0 12px; }
+    .hero p { margin:0 0 28px; opacity:.9; }
+    .btn { position:relative; overflow:hidden; display:inline-block; background:#06c755; color:#fff;
+           padding:14px 30px; border-radius:50px; text-decoration:none; font-weight:bold;
+           transition:transform .3s ease, box-shadow .3s ease; margin:6px; }
+    .btn::before { content:""; position:absolute; top:0; left:-120%; width:80%; height:100%;
+                   background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
+                   transform:skewX(-20deg); transition:left .6s ease; }
+    .btn:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(6,199,85,.4); }
+    .btn:hover::before { left:140%; }
+    .btn.alt { background:transparent; border:2px solid #fff; }
+    .btn.dark { background:#12365c; }
+    section { padding:56px 20px; max-width:960px; margin:0 auto; }
+    h2 { text-align:center; color:#12365c; margin:0 0 28px; }
+    .svc-list { display:flex; flex-direction:column; gap:14px; }
+    .hint { text-align:center; color:#777; margin:-14px 0 22px; }
+    .svc { width:100%; cursor:pointer; font-family:inherit; text-align:left; display:flex; align-items:center; gap:24px; background:#fff; border:1px solid #dde3ea; border-left:6px solid #12365c;
+           border-radius:12px; padding:22px 28px;
+           transition:transform .35s ease, box-shadow .35s ease, border-left-color .35s ease, background .35s ease; }
+    .svc:hover { transform:translateX(10px); box-shadow:0 10px 24px rgba(18,54,92,.14); border-left-color:#06c755; background:#f4faf6; }
+    .svc .no { flex:none; font-size:1.6rem; font-weight:bold; color:#06c755; width:44px; }
+    .svc h3 { flex:none; width:260px; margin:0; color:#12365c; font-size:1.6rem; }
+    .svc p { flex:1; margin:0; font-size:1.2rem; color:#444; }
+    .svc .go { flex:none; color:#06c755; font-weight:bold; font-size:1rem; transition:transform .3s ease; }
+    .svc:hover .go { transform:translateX(6px); }
+    .svc:focus-visible { outline:3px solid #06c755; outline-offset:2px; }
+    .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease; }
+    .reveal.show { opacity:1; transform:none; }
+    #contact { text-align:center; background:#f4f7fa; max-width:none; }
+    .qrbox { display:inline-block; background:#fff; padding:16px; border-radius:16px;
+             box-shadow:0 6px 18px rgba(0,0,0,.1); margin:12px 0; transition:transform .35s ease; }
+    .qrbox:hover { transform:scale(1.04); }
+    .qrbox img { width:180px; height:180px; display:block; }
+    .qrbox span { display:block; margin-top:8px; color:#06c755; font-weight:bold; }
+    .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px; counter-reset:s; }
+    .step { position:relative; background:#fff; border:1px solid #dde3ea; border-radius:14px; padding:44px 18px 22px; text-align:center;
+            transition:transform .35s ease, box-shadow .35s ease; }
+    .step:hover { transform:translateY(-6px); box-shadow:0 12px 24px rgba(18,54,92,.14); }
+    .step::before { counter-increment:s; content:counter(s); position:absolute; top:-18px; left:50%; transform:translateX(-50%);
+                    width:40px; height:40px; line-height:40px; border-radius:50%; background:#06c755; color:#fff; font-weight:bold; }
+    .step h3 { margin:0 0 6px; color:#12365c; font-size:1.05rem; }
+    .step p { margin:0; font-size:.9rem; color:#555; }
+
+    /* ===== 案例展示彈窗 ===== */
+    .modal { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:16px;
+             background:rgba(10,25,45,.78); opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s ease; }
+    .modal.open { opacity:1; visibility:visible; }
+    .modal-box { position:relative; background:#fff; border-radius:16px; width:100%; max-width:860px; max-height:92vh; overflow:auto;
+                 transform:translateY(30px) scale(.97); transition:transform .35s ease; }
+    .modal.open .modal-box { transform:none; }
+    .modal-close { position:absolute; top:10px; right:12px; z-index:20; width:40px; height:40px; border:0; border-radius:50%;
+                   background:rgba(0,0,0,.6); color:#fff; font-size:1.4rem; cursor:pointer; transition:background .3s; }
+    .modal-close:hover { background:#06c755; }
+    .view { display:none; }
+    .view.active { display:block; }
+
+    /* 第二層：案場列表 */
+    .sites-head { padding:26px 64px 8px 24px; }
+    .sites-head h3 { margin:0 0 8px; color:#12365c; font-size:1.5rem; }
+    .sites-head p { margin:0 0 6px; font-size:1.05rem; color:#444; }
+    .sites-head small { color:#06c755; font-weight:bold; }
+    .site-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; padding:12px 24px 8px; }
+    .site-card { padding:0; text-align:left; font-family:inherit; cursor:pointer; background:#fff; border:1px solid #dde3ea;
+                 border-radius:14px; overflow:hidden; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .site-card:hover { transform:translateY(-5px); box-shadow:0 12px 24px rgba(18,54,92,.16); border-color:#06c755; }
+    .site-card:focus-visible { outline:3px solid #06c755; outline-offset:2px; }
+    .site-card .cov { position:relative; aspect-ratio:4/3; background:#0e1a2b; overflow:hidden; }
+    .site-card .cov::after { content:"照片待補"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#8fa3bb; font-size:.9rem; }
+    .site-card .cov img { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; background:#0e1a2b; }
+    .site-card .meta { padding:12px 14px 14px; }
+    .site-card .nm { display:block; color:#12365c; font-weight:bold; font-size:1.1rem; }
+    .site-card .ct { display:block; color:#888; font-size:.85rem; margin-top:2px; }
+    .modal-nav { display:flex; justify-content:space-between; gap:10px; padding:12px 24px 24px; }
+    .modal-nav button { border:1px solid #dde3ea; background:#f4f7fa; color:#12365c; padding:8px 18px; border-radius:30px; cursor:pointer;
+                        font-family:inherit; font-size:.95rem; transition:background .3s, color .3s; }
+    .modal-nav button:hover { background:#12365c; color:#fff; }
+
+    /* 第三層：照片 */
+    .photo-head { display:flex; align-items:center; gap:12px; padding:14px 64px 12px 16px; }
+    .back-btn { flex:none; border:1px solid #dde3ea; background:#f4f7fa; color:#12365c; padding:7px 16px; border-radius:30px; cursor:pointer;
+                font-family:inherit; font-size:.95rem; transition:background .3s, color .3s; }
+    .back-btn:hover { background:#12365c; color:#fff; }
+    .photo-title { color:#12365c; font-weight:bold; font-size:1.1rem; line-height:1.4; }
+    .photo-title small { display:block; color:#888; font-weight:normal; font-size:.85rem; }
+    .shot { position:relative; height:min(70vh,560px); background:#0e1a2b; overflow:hidden; }
+    .shot::after { content:"照片待補"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#8fa3bb; }
+    .shot img { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:contain; background:#0e1a2b; }
+    .tag { position:absolute; top:12px; left:12px; z-index:2; padding:3px 14px; border-radius:20px; font-size:.9rem; font-weight:bold; color:#fff; background:#06c755; }
+    .pic-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:44px; height:44px; border:0; border-radius:50%;
+                 background:rgba(0,0,0,.55); color:#fff; font-size:1.6rem; cursor:pointer; transition:background .3s; }
+    .pic-arrow:hover { background:#06c755; }
+    .pic-arrow.prev { left:12px; }
+    .pic-arrow.next { right:12px; }
+    .counter { position:absolute; bottom:12px; right:12px; z-index:3; padding:2px 12px; border-radius:20px;
+               background:rgba(0,0,0,.6); color:#fff; font-size:.85rem; }
+    .caption { position:absolute; left:12px; bottom:12px; z-index:3; max-width:calc(100% - 130px);
+               padding:4px 14px; border-radius:20px; background:rgba(0,0,0,.6); color:#fff;
+               font-size:.95rem; line-height:1.5; }
+    .caption:empty { display:none; }
+    .thumbs { display:flex; gap:8px; padding:10px 24px 16px; overflow-x:auto; scroll-behavior:smooth; scrollbar-width:thin; }
+    .thumbs img { flex:none; width:84px; height:56px; object-fit:contain; background:#0e1a2b; border-radius:8px; cursor:pointer;
+                  opacity:.55; border:2px solid transparent; transition:opacity .3s, border-color .3s; }
+    .thumbs img:hover { opacity:.85; }
+    .thumbs img.active { opacity:1; border-color:#06c755; }
+    .thumbs:empty { display:none; }
+
+    /* 頁尾 */
+    footer { background:#fff; border-top:1px solid #e3e8ee; font-size:.85rem; color:#888; padding:20px 24px; }
+    .foot-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .foot-logo { height:90px; width:auto; display:block; }
+
+    @media (max-width:700px) {
+      .svc { flex-wrap:wrap; gap:6px 16px; padding:18px 20px; }
+      .svc h3 { width:auto; font-size:1.4rem; }
+      .svc p { width:100%; flex:none; font-size:1.05rem; }
+      .brand img { height:56px; }
+      .topbar { padding:8px 14px; }
+      .topbar nav a { margin-left:12px; }
+      .foot-inner { flex-direction:column; text-align:center; }
+      .foot-logo { height:70px; }
+      .caption { font-size:.85rem; max-width:calc(100% - 100px); }
+      .shot { height:min(60vh,420px); }
+      .site-grid { grid-template-columns:1fr 1fr; gap:12px; padding:12px 16px 8px; }
+      .sites-head { padding:22px 60px 8px 16px; }
+      .modal-nav { padding:12px 16px 20px; }
+    }
+    @media (max-width:420px) { .site-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <a href="#top" aria-label="陽嵐海工程有限公司 回到頁首">
+        <img src="Tu-Pian-1.jpg" alt="陽嵐海工程有限公司 Yang Lan Hai Engineering Ltd.">
+      </a>
+    </div>
+    <nav><a href="#services">服務項目</a><a href="#process">服務流程</a><a href="#contact">聯絡我們</a></nav>
+  </div>
+
+  <header class="hero" id="top">
+    <h1>全室翻修整合、水電、系統櫃、衛浴、防水，一個窗口負責到底</h1>
+    <p>從拆除到完工，一次統包，責任清楚</p>
+    <a class="btn" href="#contact">預約場勘</a>
+    <a class="btn alt" href="#services">看服務項目</a>
+  </header>
+
+  <section id="services">
+    <h2>服務項目</h2>
+    <p class="hint">點選任一項目，查看案例展示</p>
+    <div class="svc-list">
+      <button class="svc reveal" data-key="p1" data-title="全室翻修整合" data-desc="統包工程，從拆除到完工，各工種一次整合，進度與費用都清楚。">
+        <span class="no">01</span><h3>全室翻修整合</h3><p>統包工程，從拆除到完工，一個窗口負責到底。</p><span class="go">案例展示 ›</span>
+      </button>
+      <button class="svc reveal" data-key="p2" data-title="水電工程" data-desc="依照你的生活習慣與設備需求，規劃插座、開關、燈具與給排水位置，與裝修同步整合。施工前先確認配置，完工後逐項檢查測試，讓用電與用水更安全、更順手。">
+        <span class="no">02</span><h3>水電工程</h3><p>用電與給排水規劃，與裝修同步整合。</p><span class="go">案例展示 ›</span>
+      </button>
+      <button class="svc reveal" data-key="p3" data-title="廚具&系統櫃" data-desc="依屋況丈量規劃收納，從設計到安裝一次完成，動線與收納都更好用。">
+        <span class="no">03</span><h3>廚具&系統櫃</h3><p>依空間規劃廚具與系統櫃，含丈量、設計與安裝。</p><span class="go">案例展示 ›</span>
+      </button>
+      <button class="svc reveal" data-key="p4" data-title="衛浴翻修" data-desc="從舊衛浴拆除、管線與防水重做，到磁磚、設備與五金安裝，整間一次完成，煥然一新。">
+        <span class="no">04</span><h3>衛浴翻修</h3><p>衛浴空間整修與設備五金配置。</p><span class="go">案例展示 ›</span>
+      </button>
+      <button class="svc reveal" data-key="p5" data-title="日本愛克壁板工程" data-desc="壁面整面更新，兼顧質感與施工效率。">
+        <span class="no">05</span><h3>日本愛克壁板工程</h3><p>壁面裝修，兼顧質感與施工效率。</p><span class="go">案例展示 ›</span>
+      </button>
+      <button class="svc reveal" data-key="p6" data-title="德國Krono超耐磨地板" data-desc="更換耐磨地板，空間質感提升，日常使用更耐用。">
+        <span class="no">06</span><h3>德國Krono超耐磨地板</h3><p>耐磨耐用，適合居家與商業空間。</p><span class="go">案例展示 ›</span>
+      </button>
+      <button class="svc reveal" data-key="p7" data-title="人造石成型" data-desc="依現場尺寸訂製檯面與成型加工，收邊整齊。">
+        <span class="no">07</span><h3>人造石成型</h3><p>檯面等人造石訂製加工。</p><span class="go">案例展示 ›</span>
+      </button>
+      <button class="svc reveal" data-key="p8" data-title="樓層板與外牆防水" data-desc="現場確認滲漏位置後處理防水層與收邊，施工後空間乾爽清潔。">
+        <span class="no">08</span><h3>樓層板與外牆防水</h3><p>滲漏判斷與防水施工，先場勘再報價。</p><span class="go">案例展示 ›</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" id="mClose" aria-label="關閉">×</button>
+
+      <!-- 第二層：案場列表 -->
+      <div class="view active" id="vSites">
+        <div class="sites-head">
+          <h3 id="mTitle"></h3>
+          <p id="mDesc"></p>
+          <small>請選擇案場，查看施工照片</small>
+        </div>
+        <div class="site-grid" id="siteGrid"></div>
+        <div class="modal-nav"><button id="mPrev">‹ 上一項</button><button id="mNext">下一項 ›</button></div>
+      </div>
+
+      <!-- 第三層：照片 -->
+      <div class="view" id="vPhotos">
+        <div class="photo-head">
+          <button class="back-btn" id="backBtn">‹ 返回案場列表</button>
+          <div class="photo-title"><span id="pSite"></span><small id="pSvc"></small></div>
+        </div>
+        <div class="shot">
+          <span class="tag">案例展示</span>
+          <img id="mImg" alt="案例展示">
+          <button class="pic-arrow prev" id="pPrev" aria-label="上一張">‹</button>
+          <button class="pic-arrow next" id="pNext" aria-label="下一張">›</button>
+          <span class="counter" id="pCount"></span>
+          <div class="caption" id="pCaption"></div>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="process">
+    <h2 class="reveal">服務流程</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>預約場勘</h3><p>電話或 LINE 聯絡，約定現場丈量時間。</p></div>
+      <div class="step reveal"><h3>現場評估</h3><p>確認屋況與需求，說明可行做法。</p></div>
+      <div class="step reveal"><h3>報價確認</h3><p>項目與金額逐項說明，確認後簽約。</p></div>
+      <div class="step reveal"><h3>施工管理</h3><p>統一整合各工種與進度，隨時回報。</p></div>
+      <div class="step reveal"><h3>完工驗收</h3><p>與你一起檢查，確認無誤後交件。</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="reveal">聯絡我們</h2>
+    <p class="reveal">陽嵐海工程有限公司｜統編 94136064<br>
+    電話：03-4798590　手機：0988-197-736<br>
+    地址：桃園市龍潭區龍華路一段39號</p>
+    <div class="qrbox reveal">
+      <img src="line-qr.png" alt="陽嵐海工程 LINE 官方帳號 QR Code">
+      <span>掃描加入 LINE 官方帳號</span>
+    </div><br>
+    <a class="btn" href="https://lin.ee/Wjz3K18">LINE 線上詢問</a>
+    <a class="btn dark" href="tel:0988-197-736">撥打電話預約場勘</a>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <img class="foot-logo" src="Tu-Pian-1.jpg" alt="陽嵐海工程有限公司 Yang Lan Hai Engineering Ltd.">
+      <span>© 陽嵐海工程有限公司 Yang Lan Hai Engineering Ltd.</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================
+       案例資料：服務代號 → 案場清單 → 照片清單
+       案場：{ name:'案場名稱', cover:'封面(可省略)', photos:[['圖片路徑','地點說明'], ...] }
+       封面省略時，自動使用該案場第一張照片
+       ===================================================== */
+    const PHOTOS = {
+      p1: [
+        { name: '和平路翻修', photos: [
+          ['images/p1/heping/01.jpg', '和平路翻修1'],
+          ['images/p1/heping/02.jpg', '和平路翻修2'],
+          ['images/p1/heping/03.jpg', '和平路翻修3'],
+          ['images/p1/heping/04.jpg', '和平路翻修4'],
+          ['images/p1/heping/05.jpg', '和平路翻修5'],
+          ['images/p1/heping/06.jpg', '和平路翻修6'],
+          ['images/p1/heping/07.jpg', '和平路翻修7'],
+          ['images/p1/heping/08.jpg', '和平路翻修8'],
+          ['images/p1/heping/09.jpg', '和平路翻修9'],
+          ['images/p1/heping/10.jpg', '和平路翻修10']
+        ]},
+        { name: '湖口透天翻修', photos: [
+          ['images/p1/Hukou/01.jpg', '湖口透天翻修1'],
+          ['images/p1/Hukou/02.jpg', '湖口透天翻修2'],
+          ['images/p1/Hukou/03.jpg', '湖口透天翻修3'],
+          ['images/p1/Hukou/04.jpg', '湖口透天翻修4'],
+          ['images/p1/Hukou/05.jpg', '湖口透天翻修5'],
+          ['images/p1/Hukou/06.jpg', '湖口透天翻修6'],
+          ['images/p1/Hukou/07.jpg', '湖口透天翻修7'],
+          ['images/p1/Hukou/08.jpg', '湖口透天翻修8'],
+          ['images/p1/Hukou/09.jpg', '湖口透天翻修9'],
+        ]}
+      ],
+      p2: [{ name: '水電工程施工', photos: [
+          ['images/p2/a/01.jpg'], 
+          ['images/p2/a/02.jpg'],
+          ['images/p2/a/03.jpg'],
+          ['images/p2/a/04.jpg'],
+          ['images/p2/a/05.jpg'],
+          ['images/p2/a/06.jpg'],
+          ['images/p2/a/07.jpg'],
+          ['images/p2/a/08.jpg'],
+          ['images/p2/a/09.jpg'],
+          ['images/p2/a/10.jpg'],
+          ['images/p2/a/11.jpg'],
+          ['images/p2/a/12.jpg'],
+          ['images/p2/a/13.jpg'],
+          ['images/p2/a/14.jpg'],
+          ['images/p2/a/15.jpg'],
+          ['images/p2/a/16.jpg'],
+        ]}
+      ],
+      p3: [{ name: '青埔-系統櫃', photos: [
+          ['images/p3/Qingpu/01.jpg', '青埔-系統櫃1'], 
+          ['images/p3/Qingpu/02.jpg', '青埔-系統櫃2'],
+          ['images/p3/Qingpu/03.jpg', '青埔-系統櫃3'], 
+          ['images/p3/Qingpu/04.jpg', '青埔-系統櫃4'], 
+          ['images/p3/Qingpu/05.jpg', '青埔-系統櫃5'], 
+          ['images/p3/Qingpu/06.jpg', '青埔-系統櫃6'], 
+          ['images/p3/Qingpu/07.jpg', '青埔-系統櫃7'], 
+          ['images/p3/Qingpu/08.jpg', '青埔-系統櫃8'], 
+        ]},
+        { name: '桃園-系統櫃', photos: [
+          ['images/p3/Taoyuan/01.jpg', '桃園-系統櫃1'], 
+          ['images/p3/Taoyuan/02.jpg', '桃園-系統櫃2'],
+          ['images/p3/Taoyuan/03.jpg', '桃園-系統櫃3'], 
+          ['images/p3/Taoyuan/04.jpg', '桃園-系統櫃4'], 
+          ['images/p3/Taoyuan/05.jpg', '桃園-系統櫃5'], 
+          ['images/p3/Taoyuan/06.jpg', '桃園-系統櫃6'], 
+          ['images/p3/Taoyuan/07.jpg', '桃園-系統櫃7'], 
+          ['images/p3/Taoyuan/08.jpg', '桃園-系統櫃8'], 
+          ['images/p3/Taoyuan/09.jpg', '桃園-系統櫃9'],
+          ['images/p3/Taoyuan/10.jpg', '桃園-系統櫃10'],
+          ['images/p3/Taoyuan/11.jpg', '桃園-系統櫃11'],
+          ['images/p3/Taoyuan/12.jpg', '桃園-系統櫃12'],
+          ['images/p3/Taoyuan/13.jpg', '桃園-系統櫃13'],
+          ['images/p3/Taoyuan/14.jpg', '桃園-系統櫃14'],
+        ]},
+        { name: '竹北-系統櫃', photos: [
+          ['images/p3/Zhubei/01.jpg', '竹北-系統櫃1'], 
+          ['images/p3/Zhubei/02.jpg', '竹北-系統櫃2'],
+          ['images/p3/Zhubei/03.jpg', '竹北-系統櫃3'], 
+          ['images/p3/Zhubei/04.jpg', '竹北-系統櫃4'], 
+          ['images/p3/Zhubei/05.jpg', '竹北-系統櫃5'], 
+          ['images/p3/Zhubei/06.jpg', '竹北-系統櫃6'], 
+          ['images/p3/Zhubei/07.jpg', '竹北-系統櫃7'], 
+          ['images/p3/Zhubei/08.jpg', '竹北-系統櫃8'], 
+         ]}
+      ],
+      p4: [{ name: '衛浴翻修', photos: [
+          ['images/p4/a/01.jpg', '三民國中衛浴翻修1'], 
+          ['images/p4/a/02.jpg', '三民國中衛浴翻修2'],
+          ['images/p4/a/03.jpg', '三民國中衛浴翻修3'],
+          ['images/p4/a/04.jpg', '三民國中衛浴翻修4'],
+          ['images/p4/a/05.jpg', '三民國中衛浴翻修5'],
+          ['images/p4/a/06.jpg', '三民國中衛浴翻修6'],
+          ['images/p4/a/07.jpg', '三民國中衛浴翻修7'],
+          ['images/p4/a/08.jpg', '三民國中衛浴翻修8'],
+          ['images/p4/a/09.jpg', '三民國中衛浴翻修9'],
+          ['images/p4/a/10.jpg', '三民國中衛浴翻修10'],
+          ['images/p4/a/11.jpg', '三民國中衛浴翻修11'],
+         ]}
+      ],
+      p5: [{ name: '日本愛克壁板工程', photos: [
+          ['images/p5/a/01.jpg', '新竹-芎林愛克壁板1'],
+          ['images/p5/a/02.jpg', '新竹-芎林愛克壁板2'],
+          ['images/p5/a/03.jpg', '新竹-芎林愛克壁板3'],
+          ['images/p5/a/04.jpg', '新竹-芎林愛克壁板4'],
+          ['images/p5/a/05.jpg', '新竹-芎林愛克壁板5'],
+          ['images/p5/a/06.jpg', '新竹-芎林愛克壁板6'],
+          ['images/p5/a/07.jpg', '新竹-芎林愛克壁板7'],
+          ['images/p5/a/08.jpg', '新竹-芎林愛克壁板8'],
+          ['images/p5/a/09.jpg', '新竹-芎林愛克壁板9'],
+          ['images/p5/a/10.jpg', '新竹-芎林愛克壁板10'],
+          ['images/p5/a/11.jpg', '新竹-芎林愛克壁板11'],
+          ['images/p5/a/12.jpg', '新竹-芎林愛克壁板12'],
+         ]}
+      ],
+      p6: [{ name: '德國Krono超耐磨地板', photos: [
+          ['images/p6/Longtan/01.jpg', '龍潭1'],
+          ['images/p6/Longtan/02.jpg', '龍潭2'],
+          ['images/p6/Longtan/03.jpg', '龍潭3'],
+          ['images/p6/Longtan/04.jpg', '龍潭4'],
+          ['images/p6/Longtan/05.jpg', '龍潭5'],
+          ['images/p6/Longtan/06.jpg', '龍潭6'],
+          ['images/p6/Longtan/07.jpg', '龍潭7'],
+          ['images/p6/Longtan/08.jpg', '龍潭8'],
+          ['images/p6/Longtan/09.jpg', '龍潭9'],
+          ['images/p6/Longtan/10.jpg', '龍潭10'],
+          ['images/p6/Longtan/11.jpg', '龍潭11'],
+          ['images/p6/Longtan/12.jpg', '龍潭12'],
+          ['images/p6/Longtan/13.jpg', '龍潭13'],
+          ['images/p6/Longtan/14.jpg', '龍潭14'],
+         ]}
+      ],
+      p7: [{ name: '人造石成型', photos: [
+          ['images/p7/Hsinchu/01.jpg', '新竹-六家國小特殊造型人造石+鏡子1'],
+          ['images/p7/Hsinchu/02.jpg', '新竹-六家國小特殊造型人造石+鏡子2'],
+          ['images/p7/Hsinchu/03.jpg', '新竹-六家國小特殊造型人造石+鏡子3'],
+          ['images/p7/Hsinchu/04.jpg', '新竹-六家國小特殊造型人造石+鏡子4'],
+          ['images/p7/Hsinchu/05.jpg', '新竹-六家國小特殊造型人造石+鏡子5'],
+          ['images/p7/Hsinchu/06.jpg', '新竹-六家國小特殊造型人造石+鏡子6'],
+          ['images/p7/Hsinchu/07.jpg', '新竹-六家國小特殊造型人造石+鏡子7'],
+          ['images/p7/Hsinchu/08.jpg', '新竹-六家國小特殊造型人造石+鏡子8'],
+          ['images/p7/Hsinchu/09.jpg', '新竹-六家國小特殊造型人造石+鏡子9'],
+         ]}
+      ],
+      p8: [{ name: '請填寫案場', photos: [['images/p8/a/01.jpg', '請填寫地點'], ['images/p8/a/02.jpg', '請填寫地點']] }]
+    };
+
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    }), { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 0.08 + 's';
+      io.observe(el);
+    });
+
+    const tiles = [...document.querySelectorAll('.svc')];
+    const modal = document.getElementById('modal');
+    const vSites = document.getElementById('vSites');
+    const vPhotos = document.getElementById('vPhotos');
+    const siteGrid = document.getElementById('siteGrid');
+    const backBtn = document.getElementById('backBtn');
+    const mImg = document.getElementById('mImg');
+    const thumbsBox = document.getElementById('thumbs');
+    const pPrev = document.getElementById('pPrev');
+    const pNext = document.getElementById('pNext');
+    const pCount = document.getElementById('pCount');
+    const pCaption = document.getElementById('pCaption');
+    let cur = 0, pic = 0, pics = [], caps = [], sites = [], view = 'sites', canBack = true;
+
+    function showView(v) {
+      view = v;
+      vSites.classList.toggle('active', v === 'sites');
+      vPhotos.classList.toggle('active', v === 'photos');
+      modal.querySelector('.modal-box').scrollTop = 0;
+    }
+
+    /* 第二層：案場列表 */
+    function showService(i) {
+      cur = (i + tiles.length) % tiles.length;
+      const d = tiles[cur].dataset;
+      sites = PHOTOS[d.key] || [];
+      document.getElementById('mTitle').textContent = d.title;
+      document.getElementById('mDesc').textContent = d.desc;
+      siteGrid.innerHTML = '';
+      sites.forEach((s, k) => {
+        const cover = s.cover || (s.photos[0] && s.photos[0][0]) || '';
+        const b = document.createElement('button');
+        b.className = 'site-card';
+        b.innerHTML = '<div class="cov"><img alt=""></div><div class="meta"><span class="nm"></span><span class="ct"></span></div>';
+        const im = b.querySelector('img');
+        im.loading = 'lazy';
+        im.onerror = () => { im.style.display = 'none'; };
+        im.src = cover;
+        im.alt = (s.name || d.title) + ' 封面';
+        b.querySelector('.nm').textContent = s.name || ('案場 ' + (k + 1));
+        b.querySelector('.ct').textContent = s.photos.length + ' 張照片';
+        b.onclick = () => openSite(k, true);
+        siteGrid.appendChild(b);
+      });
+      if (sites.length === 1) openSite(0, false);
+      else showView('sites');
+    }
+
+    /* 第三層：照片 */
+    function openSite(k, back) {
+      const s = sites[k] || { name: '', photos: [] };
+      const d = tiles[cur].dataset;
+      canBack = back;
+      backBtn.style.display = back ? '' : 'none';
+      document.getElementById('pSite').textContent = s.name || d.title;
+      document.getElementById('pSvc').textContent = s.name ? d.title : '';
+      pics = s.photos.map(x => x[0]);
+      caps = s.photos.map(x => x[1] || '');
+      thumbsBox.innerHTML = '';
+      if (pics.length > 1) {
+        pics.forEach((src, j) => {
+          const t = document.createElement('img');
+          t.loading = 'lazy';
+          t.src = src; t.alt = caps[j] || ('縮圖 ' + (j + 1));
+          t.onclick = () => setPic(j);
+          thumbsBox.appendChild(t);
+        });
+      }
+      showView('photos');
+      setPic(0);
+    }
+
+    function setPic(n) {
+      if (!pics.length) {
+        mImg.style.display = 'none';
+        pPrev.style.display = pNext.style.display = pCount.style.display = 'none';
+        pCaption.textContent = '';
+        return;
+      }
+      pic = (n + pics.length) % pics.length;
+      mImg.style.display = '';
+      mImg.onerror = () => { mImg.style.display = 'none'; };
+      mImg.src = pics[pic];
+      mImg.alt = caps[pic] || ('案例展示 ' + (pic + 1));
+      pCaption.textContent = caps[pic] || '';
+      const multi = pics.length > 1;
+      pPrev.style.display = pNext.style.display = pCount.style.display = multi ? '' : 'none';
+      pCount.textContent = (pic + 1) + ' / ' + pics.length;
+      [...thumbsBox.children].forEach((t, i) => {
+        t.classList.toggle('active', i === pic);
+        if (i === pic) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+      if (multi) { new Image().src = pics[(pic + 1) % pics.length]; }
+    }
+
+    function openM(i) {
+      showService(i);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeM() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    tiles.forEach((t, i) => t.addEventListener('click', () => openM(i)));
+    document.getElementById('mClose').onclick = closeM;
+    document.getElementById('mPrev').onclick = () => showService(cur - 1);
+    document.getElementById('mNext').onclick = () => showService(cur + 1);
+    backBtn.onclick = () => showView('sites');
+    pPrev.onclick = () => setPic(pic - 1);
+    pNext.onclick = () => setPic(pic + 1);
+    modal.addEventListener('click', e => { if (e.target === modal) closeM(); });
+
+    document.addEventListener('keydown', e => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        if (view === 'photos' && canBack) showView('sites'); else closeM();
+      }
+      if (view === 'photos') {
+        if (e.key === 'ArrowLeft') setPic(pic - 1);
+        if (e.key === 'ArrowRight') setPic(pic + 1);
+      } else {
+        if (e.key === 'ArrowLeft') showService(cur - 1);
+        if (e.key === 'ArrowRight') showService(cur + 1);
+      }
+    });
+
+    let sx = 0;
+    const shot = document.querySelector('.shot');
+    shot.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    shot.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) setPic(pic + (dx < 0 ? 1 : -1));
+    });
+  </script>
+</body>
+</html>
