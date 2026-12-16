@@ -1,0 +1,23 @@
+name: build-quote-exe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "quote-tool/**"
+      - ".github/workflows/build-quote-exe.yml"
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller openpyxl pillow
+      - name: Build exe
+        working-directory: quote-tool
+        run: pyinstaller --onefile --windowed --name QuoteBuilder --add-data "quote_builder.py;." --collect-all openpyxl --hidden-import PIL gui.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuoteBuilder-exe
+          path: quote-tool/dist/QuoteBuilder.exe
