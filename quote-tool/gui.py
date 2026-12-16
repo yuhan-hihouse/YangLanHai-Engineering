@@ -1,3 +1,5 @@
+import json, copy, openpyxl, PIL.Image
+import openpyxl.drawing.image
 import tkinter as tk, sys, os, io, runpy, traceback
 from tkinter import filedialog, messagebox
 FROZEN=getattr(sys,'frozen',False)
